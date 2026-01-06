@@ -2,6 +2,7 @@
 #include "podium.h"
 #include <string.h>
 #define MAX_MOVE 3
+#define PREMIERE_CASE 0
 
 char *parseCommand(char *command_line)
 {
@@ -13,13 +14,12 @@ char *parseCommand(char *command_line)
 
 void readNames(char *command_line, Joueurs *joueurs)
 {
-     while(strlen(command_line) != NULL)
+     while (strlen(command_line) != NULL)
      {
           char *string = parseCommand(command_line);
           command_line = strtok(NULL, " ");
           add_joueur(joueurs, string);
      }
-     char *empty = strtok(NULL, " ");
 }
 
 int assertItsYourTurn(const Joueurs *joueurs, const char *joueur, int current_id)
@@ -106,4 +106,23 @@ Move chooseTheRightMove(char *move)
           return MA;
      }
      return ER;
+}
+
+void afficherResultatPartie(Joueurs *joueurs)
+{
+     for (int i = 0; i < joueurs->nb_joueurs; i++)
+     {
+          int id = 0;
+          int score_premier_joueur = joueurs->joueurs[PREMIERE_CASE].score;
+          int tmp = score_premier_joueur;
+          for (int j = 0; j < joueurs->nb_joueurs; j++)
+          {
+               if (tmp < joueurs->joueurs[j].score)
+               {
+                    tmp = joueurs->joueurs[j].score;
+                    int id = j;
+               }
+          }
+          printf("%d %s", tmp, joueurs->joueurs[id].nom);
+     }
 }
