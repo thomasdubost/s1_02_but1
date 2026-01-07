@@ -1,15 +1,27 @@
-#include "podium.h"
+#pragma once
 #define MAX_CARTES 24
+#include "podium.h"
+#include "dynamic_array.h"
 typedef struct
 {
      Podium rouge;
      Podium bleu;
 } Carte;
 
-typedef struct 
-
+typedef struct
 {
-     Carte tableau_carte[MAX_CARTES];
-     int nb_cartes;
+     DynamicArray *cartes;
 }Cartes;
+
+void initPioche(Cartes *cartes);
+
+void remplirPioche(Cartes *cartes);
+
+void initDefausse(Cartes *cartes);
+
+void addCarte(Cartes *cartes, Carte carte);
+
+Carte getCarte(Cartes *cartes, int index);
+
+int nbCartes(Cartes *cartes);
 

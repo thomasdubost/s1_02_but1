@@ -1,58 +1,99 @@
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 #include "podium.h"
+#include "dynamic_array.h"
 #define MAX_TMP 10
-#define PODIUM_INITIAL_CAPACITY 3
-#define CAPACITY_FACTOR 2
 
 void initPodium(Podium *podium)
 {
-     podium->nb_animals = 0;
-     podium->capacite = PODIUM_INITIAL_CAPACITY;
-     podium->animals = malloc(podium->capacite * sizeof(Animal));
+     podium->animals = dynamicArrayCreate(sizeof(Animal), 3);
 }
 
-void addAnimal(Podium *podium, Animal animal)
+void addAnimal(Podium *podium, char *animal)
 {
-     void *tmp;
-     if (podium->nb_animals == podium->capacite)
-     {
-          podium->capacite *= CAPACITY_FACTOR;
-          tmp = realloc(podium->animals, podium->capacite * sizeof(Animal));
-     }
-     if (tmp != NULL)
-     {
-          podium->animals = tmp;
-          podium->nb_animals += 1;
-          podium->animals[podium->nb_animals-1] = animal;
-     }
-}
-Animal getFirstAnimal(Podium *podium)
-{
-     return podium->animals[podium->nb_animals - 1];
+     Animal new_animal;
+     strncpy(new_animal, animal, MAX_ANIMAL_NAME - 1);
+     new_animal[MAX_ANIMAL_NAME - 1] = '\0';
+     dynamicArrayAdd(podium->animals, new_animal);
 }
 
-Animal getLastAnimal(Podium *podium)
+char *getFirstAnimal(Podium *podium)
 {
-     return podium->animals[0];
+     Animal *animal_ptr = dynamicArrayGet(podium->animals, dynamicArraySize(podium->animals) - 1);
+     if (animal_ptr == NULL)
+     {
+          static char empty[] = "";
+          return empty;
+     }
+     return *animal_ptr;
+}
+
+char *getLastAnimal(Podium *podium)
+{
+     Animal *animal_ptr = dynamicArrayGet(podium->animals, 0);
+     if (animal_ptr == NULL)
+     {
+          static char empty[] = "";
+          return empty;
+     }
+     return *animal_ptr;
 }
 
 void moveAnimal(Podium *src, Podium *dest)
 {
-     addAnimal(dest, getFirstAnimal(src));
-     --src->nb_animals;
+     char *animal = getFirstAnimal(src);
+     addAnimal(dest, animal);
+     dynamicArrayRemoveLast(src->animals);
 }
 
 void swapAnimal(Podium *podium1, Podium *podium2)
 {
-     Animal tmp = getFirstAnimal(podium1);
-     moveAnimal(podium2, podium1);
-     podium2->animals[podium2->nb_animals - 1] = tmp;
+     char *animal1 = getFirstAnimal(podium1);
+     char *animal2 = getFirstAnimal(podium2);
+     
+     Animal tmp1, tmp2;
+     strncpy(tmp1, animal1, MAX_ANIMAL_NAME - 1);
+     strncpy(tmp2, animal2, MAX_ANIMAL_NAME - 1);
+     tmp1[MAX_ANIMAL_NAME - 1] = '\0';
+     tmp2[MAX_ANIMAL_NAME - 1] = '\0';
+     
+     dynamicArrayRemoveLast(podium1->animals);
+     dynamicArrayRemoveLast(podium2->animals);
+     addAnimal(podium2, tmp1);
+     addAnimal(podium1, tmp2);
 }
 
 void topAnimal(Podium *podium)
 {
-     Animal tmp = getFirstAnimal(podium);
-     podium->animals[podium->nb_animals - 1] = podium->animals[0];
-     podium->animals[0] = tmp;
+     Animal *first = dynamicArrayGet(podium->animals, dynamicArraySize(podium->animals) - 1);
+     Animal *last = dynamicArrayGet(podium->animals, 0);
+     if (first != NULL && last != NULL)
+     {
+          Animal tmp;
+          strncpy(tmp, *first, MAX_ANIMAL_NAME - 1);
+          tmp[MAX_ANIMAL_NAME - 1] = '\0';
+          strncpy(*first, *last, MAX_ANIMAL_NAME - 1);
+          (*first)[MAX_ANIMAL_NAME - 1] = '\0';
+          strncpy(*last, tmp, MAX_ANIMAL_NAME - 1);
+          (*last)[MAX_ANIMAL_NAME - 1] = '\0';
+     }
+}
+
+void afficherPodium(Podium *podium)
+{
+     int nb_animaux = dynamicArraySize(podium->animals);
+     if (nb_animaux == 0)
+     {
+          printf("----\n");
+          return;
+     }
+     
+     for (int i = nb_animaux - 1; i >= 0; i--)
+     {
+          Animal *animal = dynamicArrayGet(podium->animals, i);
+          if (animal != NULL)
+          {
+               printf("%s\n", *animal);
+          }
+     }
 }

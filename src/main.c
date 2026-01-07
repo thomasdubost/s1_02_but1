@@ -1,34 +1,23 @@
-#include "podium.h"
-#include "cartes.h"
-#include "partie.h"
-#define MAX_COMMAND 256
+#include "jeu.h"
+
 int main()
 {
-
-     int current_id = 0;
-     Podium podium_rouge;
-     Podium podium_bleu;
-     Cartes pioche;
-     Cartes defausse;
+     Jeu jeu;
      
-     initPodium(&podium_rouge);
-     initPodium(&podium_bleu);
-     Joueurs tab_joueurs;
-     init_joueurs(&tab_joueurs);
-
-     char current_command_line[MAX_COMMAND];
-
-     fgets(current_command_line, MAX_COMMAND, stdin);
-     readNames(current_command_line, &tab_joueurs);
-     current_id = 1;
-     while (pioche.nb_cartes > 0)
+     initJeu(&jeu);
+     
+     lireNomsJoueurs(&jeu);
+     
+     addAnimal(&jeu.podium_rouge, "LION");
+     addAnimal(&jeu.podium_rouge, "OURS");
+     addAnimal(&jeu.podium_bleu, "ELEPHANT");
+     
+     
+     while (nbCartes(&jeu.pioche) > 0 && nbCartes(&jeu.defausse) < MAX_CARTES)
      {
-          while (fgets(current_command_line, MAX_COMMAND, stdin) != NULL)
-          {
-               printf("KI (B -> R) | LO (B <- R) | SO (B <-> R) | NI (B ^) | MA (R ^)");
-               handleMove(current_command_line, &tab_joueurs, &podium_rouge, &podium_bleu, current_id);
-               (current_id + 1) % tab_joueurs.nb_joueurs;
-          }
-          afficherResultatPartie(&tab_joueurs);
+          lancerPartie(&jeu);
+          afficherResultatPartie(&jeu.tab_joueurs);
      }
+     
+     return 0;
 }
