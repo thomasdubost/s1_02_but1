@@ -79,6 +79,24 @@ void topAnimal(Podium *podium)
      }
 }
 
+int comparePodiums(Podium *podium_actuel, Podium *podium_carte)
+{
+    if (dynamicArraySize(podium_actuel->animals) != dynamicArraySize(podium_carte->animals))
+    {
+        return 0;
+    }
+    for (int i = 0; i < dynamicArraySize(podium_actuel->animals); i++)
+    {
+         Animal *animal_du_podium_actuel = (Animal *)dynamicArrayGet(podium_actuel->animals, i);
+         Animal *animal_du_podium_carte = (Animal *)dynamicArrayGet(podium_carte->animals, i);
+        if (strcmp(*animal_du_podium_actuel, *animal_du_podium_carte) != 0)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 void afficherPodium(Podium *podium)
 {
      int nb_animaux = dynamicArraySize(podium->animals);

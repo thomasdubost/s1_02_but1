@@ -14,6 +14,10 @@ char *parseCommand(char *command_line)
 
 int assertItsYourTurn(Joueurs *joueurs, const char *joueur, int current_id)
 {
+     if (current_id == 0)
+     {
+          current_id = nbJoueurs(joueurs);
+     }
      int index = current_id - 1;
      if (index < 0 || index >= nbJoueurs(joueurs))
      {
@@ -179,11 +183,10 @@ int handleMove(char *command_line, Joueurs *joueurs, Podium *podium_rouge, Podiu
           else
           {
                printf("L'ordre %s n'est pas autorise\n", tmp);
+               return 0;
           }
       }
-
-      afficherPodiums(&rouge_before, &bleu_before, podium_rouge, podium_bleu);
-
+      
       printf("\n");
 
       return 1;
@@ -204,6 +207,7 @@ void afficherResultatPartie(Joueurs *joueurs)
                     id = j;
                }
           }
-          printf("%d %s", tmp, getJoueur(joueurs, id).nom);
-     }
+           printf("%d %s", tmp, getJoueur(joueurs, id).nom);
+      }
 }
+

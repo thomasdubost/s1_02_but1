@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #define MAX_ANIMAUX 10
 #define MAX_LINE 256
@@ -134,4 +135,37 @@ Carte getCarte(Cartes *cartes, int index)
 int nbCartes(Cartes *cartes)
 {
      return dynamicArraySize(cartes->cartes);
+}
+
+void melangerCartes(Cartes *cartes)
+{
+     int n = nbCartes(cartes);
+     if (n <= 1) return;
+     
+     srand(time(NULL));
+     
+     for (int i = n - 1; i > 0; i--)
+     {
+          int j = rand() % (i + 1);
+          
+          Carte *carte_i = dynamicArrayGet(cartes->cartes, i);
+          Carte *carte_j = dynamicArrayGet(cartes->cartes, j);
+          
+          Carte temp = *carte_i;
+          *carte_i = *carte_j;
+          *carte_j = temp;
+     }
+}
+
+Carte tirerCarte(Cartes *cartes)
+{
+     if (nbCartes(cartes) == 0)
+     {
+          Carte empty = {0};
+          return empty;
+     }
+     
+     Carte derniere_carte = getCarte(cartes, nbCartes(cartes) - 1);
+     dynamicArrayRemoveLast(cartes->cartes);
+     return derniere_carte;
 }

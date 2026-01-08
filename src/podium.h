@@ -26,4 +26,6 @@ void swapAnimal(Podium *podium1, Podium *podium2);
 
 void topAnimal(Podium *podium);
 
+int comparePodiums(Podium *podium_actuel, Podium *podium_carte);
+
 void afficherPodium(Podium *podium);

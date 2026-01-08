@@ -25,3 +25,7 @@ Carte getCarte(Cartes *cartes, int index);
 
 int nbCartes(Cartes *cartes);
 
+void melangerCartes(Cartes *cartes);
+
+Carte tirerCarte(Cartes *cartes);
+

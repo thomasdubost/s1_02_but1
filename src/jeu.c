@@ -34,7 +34,7 @@ void lireNomsJoueurs(Jeu *jeu)
      {
           return;
      }
-     
+
      char *token = strtok(ligne, " \n");
      while (token != NULL)
      {
@@ -54,14 +54,40 @@ void lireNomsJoueurs(Jeu *jeu)
 void lancerPartie(Jeu *jeu)
 {
      char current_command_line[MAX_COMMAND];
+
+     Carte carte_piocher = tirerCarte(&jeu->pioche);
+
      afficherOrdresDisponibles(&jeu->ordres);
+     printf("\n");
+     afficherPodiums(&jeu->podium_rouge, &jeu->podium_bleu, &carte_piocher.rouge, &carte_piocher.bleu);
+     printf("\n");
 
      while (fgets(current_command_line, MAX_COMMAND, stdin) != NULL)
      {
+          if (jeu->current_id != PREMIER_JOUEUR)
+          {
+               Carte carte_piocher = tirerCarte(&jeu->pioche);
+
+               afficherOrdresDisponibles(&jeu->ordres);
+               printf("\n");
+               afficherPodiums(&jeu->podium_rouge, &jeu->podium_bleu, &carte_piocher.rouge, &carte_piocher.bleu);
+               printf("\n");
+          }
+
           int tour_valide = handleMove(current_command_line, &jeu->tab_joueurs, &jeu->podium_rouge, &jeu->podium_bleu, jeu->current_id, &jeu->ordres);
           if (tour_valide)
           {
                jeu->current_id = (jeu->current_id + 1) % nbJoueurs(&jeu->tab_joueurs);
+               addCarte(&jeu->defausse, carte_piocher);
           }
      }
+}
+
+void verifieSiLeTourEstValide(Carte *carte, Podium *podium_rouge, Podium *podium_bleu, Joueur *joueur)
+{
+     if(comparePodiums(podium_bleu, &carte->bleu) == 1 && comparePodiums(podium_rouge, &carte->rouge) == 1)
+     {
+          ++joueur->score;   
+     }
+     printf("La sequence ne conduit pas à la situation attendue -- %s ne peut plus jouer durant ce tour", joueur->nom);
 }
