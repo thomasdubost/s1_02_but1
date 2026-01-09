@@ -1,7 +1,4 @@
-#include <stdlib.h>
-#include <string.h>
 #include "podium.h"
-#include "dynamic_array.h"
 #define MAX_TMP 10
 
 void initPodium(Podium *podium)

@@ -1,9 +1,4 @@
 #include "cartes.h"
-#include "dynamic_array.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
 
 #define MAX_ANIMAUX 10
 #define MAX_LINE 256

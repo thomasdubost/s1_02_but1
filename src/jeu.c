@@ -1,7 +1,4 @@
 #include "jeu.h"
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>
 
 void initJeu(Jeu *jeu)
 {

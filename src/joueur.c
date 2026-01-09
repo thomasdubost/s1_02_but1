@@ -1,8 +1,4 @@
 #include "joueur.h"
-#include "dynamic_array.h"
-#include <stdlib.h>
-#include <string.h>
-#include <stdio.h>
 
 void init_joueurs(Joueurs *joueurs)
 {

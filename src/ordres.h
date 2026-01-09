@@ -1,6 +1,8 @@
 #pragma once
 #define MAX_ORDRES 5
 #define MAX_NOM_ORDRE 3
+#include <stdio.h>
+#include <string.h>
 #include "dynamic_array.h"
 
 /**

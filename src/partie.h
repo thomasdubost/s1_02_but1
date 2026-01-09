@@ -1,4 +1,6 @@
 #pragma once
+#include <string.h>
+#include <stdio.h>
 #include "joueur.h"
 #include "podium.h"
 #include "ordres.h"

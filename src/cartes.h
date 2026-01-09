@@ -1,5 +1,9 @@
 #pragma once
 #define MAX_CARTES 24
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 #include "podium.h"
 #include "dynamic_array.h"
 

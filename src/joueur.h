@@ -1,4 +1,7 @@
 #pragma once
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
 #include "dynamic_array.h"
 #define MAX_NOM_JOUEUR 3
 

@@ -2,6 +2,9 @@
 #define MAX_COMMAND 256
 #define FIRST_CARD 0
 #define PREMIER_JOUEUR 1
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
 #include "podium.h"
 #include "cartes.h"
 #include "joueur.h"

@@ -1,7 +1,4 @@
 #include "ordres.h"
-#include <stdio.h>
-#include <string.h>
-#include "podium.h"
 
 void initOrdres(Ordres *ordres)
 {

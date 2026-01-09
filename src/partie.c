@@ -1,7 +1,4 @@
 #include "partie.h"
-#include "podium.h"
-#include <string.h>
-#include <stdio.h>
 #define MAX_MOVE 3
 #define PREMIERE_CASE 0
 #define MAX_COMMAND 256

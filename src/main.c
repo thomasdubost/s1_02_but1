@@ -6,7 +6,7 @@ int main()
      
      initJeu(&jeu);
      
-     lireNomsJouweurs(&jeu);
+     lireNomsJoueurs(&jeu);
      
      addAnimal(&jeu.podium_rouge, "LION");
      addAnimal(&jeu.podium_bleu, "ELEPHANT");

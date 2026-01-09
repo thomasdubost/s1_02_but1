@@ -1,5 +1,4 @@
 #include "dynamic_array.h"
-#include <string.h>
 
 DynamicArray *dynamicArrayCreate(size_t element_size, int initial_capacity)
 {
