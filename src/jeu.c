@@ -64,23 +64,35 @@ void lancerPartie(Jeu *jeu)
 
      while (fgets(current_command_line, MAX_COMMAND, stdin) != NULL)
      {
-          if (jeu->current_id != PREMIER_JOUEUR)
-          {
-               Carte carte_piocher = tirerCarte(&jeu->pioche);
+           // Ignore empty lines
+           if (strlen(current_command_line) <= 1)
+           {
+                continue;
+           }
 
-               afficherOrdresDisponibles(&jeu->ordres);
-               printf("\n");
-               afficherPodiums(&jeu->podium_rouge, &jeu->podium_bleu, &carte_piocher.rouge, &carte_piocher.bleu);
-               printf("\n");
-          }
-
-          int tour_valide = handleMove(current_command_line, &jeu->tab_joueurs, &jeu->podium_rouge, &jeu->podium_bleu, jeu->current_id, &jeu->ordres);
-          if (tour_valide)
-          {
-               jeu->current_id = (jeu->current_id + 1) % nbJoueurs(&jeu->tab_joueurs);
-               addCarte(&jeu->defausse, carte_piocher);
-          }
-     }
+           int tour_valide = handleMove(current_command_line, &jeu->tab_joueurs, &jeu->podium_rouge, &jeu->podium_bleu, jeu->current_id, &jeu->ordres);
+           if (tour_valide)
+           {
+                // Vérifie si la séquence correspond à la carte
+                Joueur current_joueur = getJoueur(&jeu->tab_joueurs, jeu->current_id - 1);
+                if (comparePodiums(&jeu->podium_bleu, &carte_piocher.bleu) == 1 && comparePodiums(&jeu->podium_rouge, &carte_piocher.rouge) == 1)
+                {
+                     current_joueur.score++;
+                     printf("Tour réussi pour %s!\n", current_joueur.nom);
+                }
+                else
+                {
+                     printf("La sequence ne conduit pas à la situation attendue -- %s ne peut plus jouer durant ce tour\n", current_joueur.nom);
+                }
+                addCarte(&jeu->defausse, carte_piocher);
+                break; // Termine ce tour
+           }
+           else
+           {
+                // Tour invalide, le même joueur rejoue
+                printf("Tour invalide. %s doit rejouer.\n", getJoueur(&jeu->tab_joueurs, jeu->current_id - 1).nom);
+           }
+      }
 }
 
 void verifieSiLeTourEstValide(Carte *carte, Podium *podium_rouge, Podium *podium_bleu, Joueur *joueur)

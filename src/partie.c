@@ -4,6 +4,7 @@
 #include <stdio.h>
 #define MAX_MOVE 3
 #define PREMIERE_CASE 0
+#define MAX_COMMAND 256
 
 char *parseCommand(char *command_line)
 {
@@ -64,34 +65,34 @@ void afficherPodiums(Podium *saved_podium_rouge, Podium *saved_podium_bleu, Podi
           max_animaux = rouge_animaux;
      }
 
-     for (int i = max_animaux - 1; i >= 0; i--)
+     for (int i = 0; i < max_animaux; i++)
      {
-          int saved_bleu_index = dynamicArraySize(saved_podium_bleu->animals) - 1 - (max_animaux - 1 - i);
-          int saved_rouge_index = dynamicArraySize(saved_podium_rouge->animals) - 1 - (max_animaux - 1 - i);
-          int bleu_index = dynamicArraySize(podium_bleu->animals) - 1 - (max_animaux - 1 - i);
-          int rouge_index = dynamicArraySize(podium_rouge->animals) - 1 - (max_animaux - 1 - i);
+          int saved_bleu_index = dynamicArraySize(saved_podium_bleu->animals) - 1 - i;
+          int saved_rouge_index = dynamicArraySize(saved_podium_rouge->animals) - 1 - i;
+          int bleu_index = dynamicArraySize(podium_bleu->animals) - 1 - i;
+          int rouge_index = dynamicArraySize(podium_rouge->animals) - 1 - i;
 
-          Animal *saved_bleu_animal = NULL;
-          Animal *saved_rouge_animal = NULL;
-          Animal *bleu_animal = NULL;
-          Animal *rouge_animal = NULL;
+           Animal *saved_bleu_animal = NULL;
+           Animal *saved_rouge_animal = NULL;
+           Animal *bleu_animal = NULL;
+           Animal *rouge_animal = NULL;
 
-          if (saved_bleu_index >= 0 && saved_bleu_index < dynamicArraySize(saved_podium_bleu->animals))
-          {
-               saved_bleu_animal = dynamicArrayGet(saved_podium_bleu->animals, saved_bleu_index);
-          }
-          if (saved_rouge_index >= 0 && saved_rouge_index < dynamicArraySize(saved_podium_rouge->animals))
-          {
-               saved_rouge_animal = dynamicArrayGet(saved_podium_rouge->animals, saved_rouge_index);
-          }
-          if (bleu_index >= 0 && bleu_index < dynamicArraySize(podium_bleu->animals))
-          {
-               bleu_animal = dynamicArrayGet(podium_bleu->animals, bleu_index);
-          }
-          if (rouge_index >= 0 && rouge_index < dynamicArraySize(podium_rouge->animals))
-          {
-               rouge_animal = dynamicArrayGet(podium_rouge->animals, rouge_index);
-          }
+           if (saved_bleu_index >= 0 && saved_bleu_index < dynamicArraySize(saved_podium_bleu->animals))
+           {
+                saved_bleu_animal = dynamicArrayGet(saved_podium_bleu->animals, saved_bleu_index);
+           }
+           if (saved_rouge_index >= 0 && saved_rouge_index < dynamicArraySize(saved_podium_rouge->animals))
+           {
+                saved_rouge_animal = dynamicArrayGet(saved_podium_rouge->animals, saved_rouge_index);
+           }
+           if (bleu_index >= 0 && bleu_index < dynamicArraySize(podium_bleu->animals))
+           {
+                bleu_animal = dynamicArrayGet(podium_bleu->animals, bleu_index);
+           }
+           if (rouge_index >= 0 && rouge_index < dynamicArraySize(podium_rouge->animals))
+           {
+                rouge_animal = dynamicArrayGet(podium_rouge->animals, rouge_index);
+           }
 
           if (saved_bleu_animal != NULL)
           {
@@ -138,7 +139,17 @@ void afficherPodiums(Podium *saved_podium_rouge, Podium *saved_podium_bleu, Podi
 
 int handleMove(char *command_line, Joueurs *joueurs, Podium *podium_rouge, Podium *podium_bleu, int current_id, Ordres *ordres)
 {
-     char *nom_joueur = parseCommand(command_line);
+     // Fait une copie pour ne pas modifier l'original
+     char cmd_copy[MAX_COMMAND];
+     strncpy(cmd_copy, command_line, MAX_COMMAND - 1);
+     cmd_copy[MAX_COMMAND - 1] = '\0';
+     
+     char *nom_joueur = strtok(cmd_copy, " ");
+     if (nom_joueur == NULL || strlen(nom_joueur) == 0)
+     {
+          printf("Commande invalide\n");
+          return 0;
+     }
      if (!assertItsYourTurn(joueurs, nom_joueur, current_id))
      {
           printf("Ce n'est pas le tour de %s\n", nom_joueur);
@@ -185,11 +196,13 @@ int handleMove(char *command_line, Joueurs *joueurs, Podium *podium_rouge, Podiu
                printf("L'ordre %s n'est pas autorise\n", tmp);
                return 0;
           }
-      }
-      
-      printf("\n");
+}
+       
+       printf("\n");
 
-      return 1;
+       // Vérifie si le tour est valide (correspond à la carte)
+       // Note: Cette fonction devrait être appelée depuis jeu.c avec la carte actuelle
+       return 1;
 }
 
 void afficherResultatPartie(Joueurs *joueurs)

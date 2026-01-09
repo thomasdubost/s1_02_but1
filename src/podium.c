@@ -106,7 +106,7 @@ void afficherPodium(Podium *podium)
           return;
      }
      
-     for (int i = nb_animaux - 1; i >= 0; i--)
+     for (int i = 0; i < nb_animaux; i++)
      {
           Animal *animal = dynamicArrayGet(podium->animals, i);
           if (animal != NULL)
