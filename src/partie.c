@@ -144,10 +144,13 @@ int handleMove(char *command_line, Joueurs *joueurs, Podium *podium_rouge, Podiu
      strncpy(cmd_copy, command_line, MAX_COMMAND - 1);
      cmd_copy[MAX_COMMAND - 1] = '\0';
      
+     // Remove trailing newline
+     cmd_copy[strcspn(cmd_copy, "\n")] = '\0';
+     
      char *nom_joueur = strtok(cmd_copy, " ");
      if (nom_joueur == NULL || strlen(nom_joueur) == 0)
      {
-          printf("Commande invalide\n");
+          printf("Commande invalide - nom de joueur manquant\n");
           return 0;
      }
      if (!assertItsYourTurn(joueurs, nom_joueur, current_id))
@@ -156,6 +159,11 @@ int handleMove(char *command_line, Joueurs *joueurs, Podium *podium_rouge, Podiu
           return 0;
      }
      char *command = strtok(NULL, " \n");
+     if (command == NULL || strlen(command) == 0)
+     {
+          printf("Commande invalide - sequence d'ordres manquante\n");
+          return 0;
+     }
 
      Podium rouge_before, bleu_before;
      initPodium(&rouge_before);

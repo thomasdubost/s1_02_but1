@@ -35,10 +35,11 @@ void initJeu(Jeu *jeu);
 void lireNomsJoueurs(Jeu *jeu);
 
 /**
- * @brief Lance une nouvelle partie
+ * @brief Joue un tour de jeu pour le joueur actuel
  * @param jeu Pointeur vers la structure Jeu
+ * @return 1 si le tour a réussi, 0 si échec
  */
-void lancerPartie(Jeu *jeu);
+int jouerTour(Jeu *jeu);
 
 /**
  * @brief Vérifie si le tour joué est valide selon les règles

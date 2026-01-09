@@ -48,6 +48,7 @@ void moveAnimal(Podium *src, Podium *dest)
 
 void swapAnimal(Podium *podium1, Podium *podium2)
 {
+     // Récupère les animaux du haut de pile (derniers éléments)
      char *animal1 = getFirstAnimal(podium1);
      char *animal2 = getFirstAnimal(podium2);
      
@@ -57,10 +58,13 @@ void swapAnimal(Podium *podium1, Podium *podium2)
      tmp1[MAX_ANIMAL_NAME - 1] = '\0';
      tmp2[MAX_ANIMAL_NAME - 1] = '\0';
      
+     // Supprime les animaux du haut de pile
      dynamicArrayRemoveLast(podium1->animals);
      dynamicArrayRemoveLast(podium2->animals);
-     addAnimal(podium2, tmp1);
-     addAnimal(podium1, tmp2);
+     
+     // Ajoute les animaux échangés en haut de pile
+     dynamicArrayAdd(podium2->animals, tmp1);
+     dynamicArrayAdd(podium1->animals, tmp2);
 }
 
 void topAnimal(Podium *podium)
@@ -85,10 +89,16 @@ int comparePodiums(Podium *podium_actuel, Podium *podium_carte)
     {
         return 0;
     }
-    for (int i = 0; i < dynamicArraySize(podium_actuel->animals); i++)
+    // Compare du haut vers le bas (ordre logique des piles)
+    int size = dynamicArraySize(podium_actuel->animals);
+    for (int i = 0; i < size; i++)
     {
-         Animal *animal_du_podium_actuel = (Animal *)dynamicArrayGet(podium_actuel->animals, i);
-         Animal *animal_du_podium_carte = (Animal *)dynamicArrayGet(podium_carte->animals, i);
+         // Index depuis le haut (dernier élément) vers le bas (premier élément)
+         int index_actuel = size - 1 - i;
+         int index_carte = size - 1 - i;
+         
+         Animal *animal_du_podium_actuel = (Animal *)dynamicArrayGet(podium_actuel->animals, index_actuel);
+         Animal *animal_du_podium_carte = (Animal *)dynamicArrayGet(podium_carte->animals, index_carte);
         if (strcmp(*animal_du_podium_actuel, *animal_du_podium_carte) != 0)
         {
             return 0;

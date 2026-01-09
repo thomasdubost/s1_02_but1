@@ -51,7 +51,7 @@ void lireNomsJoueurs(Jeu *jeu)
      jeu->current_id = 1;
 }
 
-void lancerPartie(Jeu *jeu)
+int jouerTour(Jeu *jeu)
 {
      char current_command_line[MAX_COMMAND];
 
@@ -62,6 +62,7 @@ void lancerPartie(Jeu *jeu)
      afficherPodiums(&jeu->podium_rouge, &jeu->podium_bleu, &carte_piocher.rouge, &carte_piocher.bleu);
      printf("\n");
 
+     // Lit une seule commande pour ce tour
      while (fgets(current_command_line, MAX_COMMAND, stdin) != NULL)
      {
            // Ignore empty lines
@@ -74,25 +75,32 @@ void lancerPartie(Jeu *jeu)
            if (tour_valide)
            {
                 // Vérifie si la séquence correspond à la carte
-                Joueur current_joueur = getJoueur(&jeu->tab_joueurs, jeu->current_id - 1);
                 if (comparePodiums(&jeu->podium_bleu, &carte_piocher.bleu) == 1 && comparePodiums(&jeu->podium_rouge, &carte_piocher.rouge) == 1)
                 {
-                     current_joueur.score++;
-                     printf("Tour réussi pour %s!\n", current_joueur.nom);
+                     // Met à jour le score du joueur actuel
+                     Joueur *current_joueur = dynamicArrayGet(jeu->tab_joueurs.joueurs, jeu->current_id - 1);
+                     current_joueur->score++;
+                     printf("Tour réussi pour %s!\n", current_joueur->nom);
+                     addCarte(&jeu->defausse, carte_piocher);
+                     return 1; // Tour réussi
                 }
                 else
                 {
-                     printf("La sequence ne conduit pas à la situation attendue -- %s ne peut plus jouer durant ce tour\n", current_joueur.nom);
+                     Joueur *current_joueur = dynamicArrayGet(jeu->tab_joueurs.joueurs, jeu->current_id - 1);
+                     printf("La sequence ne conduit pas à la situation attendue -- %s ne peut plus jouer durant ce tour\n", current_joueur->nom);
+                     addCarte(&jeu->defausse, carte_piocher);
+                     return 1; // Tour échoué mais passe au joueur suivant
                 }
-                addCarte(&jeu->defausse, carte_piocher);
-                break; // Termine ce tour
            }
            else
            {
-                // Tour invalide, le même joueur rejoue
+                // Tour invalide, le même joueur doit rejouer
                 printf("Tour invalide. %s doit rejouer.\n", getJoueur(&jeu->tab_joueurs, jeu->current_id - 1).nom);
+                return 0; // Échec, même joueur rejoue
            }
-      }
+     }
+     
+     return 0; // En cas d'erreur de lecture
 }
 
 void verifieSiLeTourEstValide(Carte *carte, Podium *podium_rouge, Podium *podium_bleu, Joueur *joueur)
